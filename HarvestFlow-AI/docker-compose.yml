@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # --- Data Layer ---
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: harvestflow_db
+    environment:
+      POSTGRES_USER: harvest
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: harvestflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - harvest_net
+
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: harvestflow_timescale
+    environment:
+      POSTGRES_USER: monitor
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: telemetry
+    ports:
+      - "5433:5432"
+    volumes:
+      - timescale_data:/var/lib/postgresql/data
+    networks:
+      - harvest_net
+
+  redis:
+    image: redis:alpine
+    container_name: harvestflow_cache
+    ports:
+      - "6379:6379"
+    networks:
+      - harvest_net
+
+  # --- Core Services ---
+  core-api:
+    build: ./services/core-api
+    container_name: harvestflow_api
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      DATABASE_URL: postgresql://harvest:password@postgres:5432/harvestflow
+    networks:
+      - harvest_net
+
+volumes:
+  postgres_data:
+  timescale_data:
+
+
+networks:
+  harvest_net:
+    driver: bridge

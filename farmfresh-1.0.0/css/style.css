@@ -1,0 +1,282 @@
+/********** Template CSS **********/
+:root {
+    --primary: #1B4332;
+    /* Deep Emerald Green */
+    --secondary: #40916C;
+    /* Vibrant Leaf */
+    --accent: #F4A261;
+    /* Golden Harvest (Buttons/Highlights) */
+    --light: #F8F9FA;
+    /* Off-white for backgrounds */
+    --dark: #1F2937;
+    /* Dark charcoal for text */
+    --glass: rgba(255, 255, 255, 0.9);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark);
+    background-color: var(--light);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.text-primary {
+    color: var(--primary) !important;
+}
+
+.text-secondary {
+    color: var(--secondary) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary) !important;
+}
+
+.bg-secondary {
+    background-color: var(--secondary) !important;
+}
+
+.btn {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-radius: 50px;
+    /* Pill shape */
+    padding: 12px 30px;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(27, 67, 50, 0.3);
+}
+
+.btn-secondary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+}
+
+.btn-secondary:hover {
+    background-color: #E76F51;
+    border-color: #E76F51;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(244, 162, 97, 0.4);
+}
+
+.btn-square {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.btn-sm-square {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.btn-lg-square {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.back-to-top {
+    position: fixed;
+    display: none;
+    right: 30px;
+    bottom: 30px;
+    border-radius: 50%;
+    z-index: 99;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Navbar */
+.navbar-dark .navbar-nav .nav-link {
+    padding: 30px 15px;
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    text-transform: capitalize;
+    /* More modern than uppercase */
+    transition: .3s;
+}
+
+.sticky-top.navbar-dark .navbar-nav .nav-link {
+    padding: 20px 15px;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+    color: #fff;
+    background: transparent;
+    position: relative;
+}
+
+/* Underline effect for nav links */
+.navbar-dark .navbar-nav .nav-link::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width .3s;
+    margin-top: 5px;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover::after,
+.navbar-dark .navbar-nav .nav-link.active::after {
+    width: 100%;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-dark .navbar-nav .nav-link {
+        padding: 10px;
+    }
+}
+
+/* Base Styles for Cards & Sections */
+
+.service-item {
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+    transition: all 0.4s ease;
+    border: none;
+    overflow: hidden;
+}
+
+.about i,
+.service-item i {
+    color: var(--primary);
+    /* Simplified from gradient for cleaner look */
+    transition: .5s;
+}
+
+.service-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Keep basic structure until we rebuild sections */
+.carousel-caption h4 {
+    font-weight: 500 !important;
+}
+
+.carousel-caption h1 {
+    font-weight: 700 !important;
+}
+
+.bg-hero {
+    background: linear-gradient(rgba(27, 67, 50, 0.7), rgba(27, 67, 50, 0.7)), url(../img/carousel-1.jpg) top right no-repeat;
+    background-size: cover;
+}
+
+.banner {
+    position: relative;
+    z-index: 1;
+}
+
+@media (min-width: 991.98px) {
+    .banner {
+        margin-top: -90px;
+    }
+}
+
+/* Re-implementing necessary classes for existing HTML structure compatibility, 
+   but with updated visuals */
+
+.bg-vegetable {
+    background: linear-gradient(rgba(27, 67, 50, 0.9), rgba(27, 67, 50, 0.9)), url(../img/vegetable.png) bottom right no-repeat;
+    background-size: contain;
+    border-radius: 1rem 0 0 1rem;
+}
+
+.bg-fruit {
+    background: linear-gradient(rgba(64, 145, 108, 0.9), rgba(64, 145, 108, 0.9)), url(../img/fruit.png) bottom right no-repeat;
+    background-size: contain;
+    border-radius: 0 1rem 1rem 0;
+}
+
+.product-item {
+    background: white;
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.product-item:hover {
+    transform: translateY(-5px);
+}
+
+.product-item .btn-action {
+    position: absolute;
+    width: 100%;
+    bottom: -40px;
+    left: 0;
+    opacity: 0;
+    transition: .5s;
+}
+
+.product-item:hover .btn-action {
+    bottom: 20px;
+    opacity: 1;
+}
+
+.bg-testimonial {
+    background: var(--primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonial-carousel {
+    background: transparent;
+}
+
+.testimonial-item p {
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.bg-footer {
+    background: var(--dark);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.bg-footer .text-white {
+    color: #fff !important;
+}

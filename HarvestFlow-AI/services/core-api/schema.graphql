@@ -1,0 +1,62 @@
+scalar DateTime
+scalar JSON
+
+type Query {
+    health: String!
+    me: User
+    myFields: [Field!]!
+    field(id: ID!): Field
+    askAgronomist(query: String!): AgronomistResponse!
+}
+
+type Mutation {
+    createField(name: String!, cropType: String!, plantingDate: String!, boundaryWKT: String!): Field!
+    recordSensorReading(fieldId: ID!, sensorId: ID!, moisture: Float!, temp: Float!, nitrogen: Float!): Boolean!
+    approveRecommendation(id: ID!): Boolean!
+}
+
+type User {
+    id: ID!
+    email: String!
+    fullName: String!
+    role: String!
+    tenant: Tenant!
+}
+
+type Tenant {
+    id: ID!
+    name: String!
+    planTier: String!
+}
+
+type Field {
+    id: ID!
+    name: String!
+    cropType: String!
+    plantingDate: DateTime!
+    boundary: String # Returning WKT for now
+    activeRecommendations: [Recommendation!]!
+    recentReadings: [SensorReading!]
+}
+
+type SensorReading {
+    time: DateTime!
+    sensorId: ID!
+    soilMoisture: Float!
+    temperature: Float!
+    nitrogenLevel: Float!
+}
+
+type Recommendation {
+    id: ID!
+    type: String!
+    status: String!
+    generatedReasoning: String!
+    createdAt: DateTime!
+}
+
+type AgronomistResponse {
+    answer: String!
+    sqlGenerated: String
+    suggestedActions: [Recommendation!]
+}
